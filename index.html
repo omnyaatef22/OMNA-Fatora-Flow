@@ -357,11 +357,11 @@ const T={
   hero:"background-color:#FFFEF8;background-image:linear-gradient(90deg,transparent 22px,#F3B3B3 22px,#F3B3B3 24px,transparent 24px),repeating-linear-gradient(#FFFEF8 0 31px,#C9DCEC 31px 32px)",
   motif:'<svg viewBox="0 0 400 260"><rect x="150" y="30" width="230" height="160" rx="10" fill="#1E5631"/><rect x="150" y="30" width="230" height="160" rx="10" fill="none" stroke="#8A5A2B" stroke-width="10"/><g font-family="Baloo 2,cursive" fill="#F4F1E6" font-size="20"><text x="175" y="75">G5-A · Period 1</text><text x="175" y="110" font-size="16">S001 absent</text><text x="175" y="136" font-size="16">S004 late</text></g><path d="M330 100 l12 12 l24 -28" stroke="#F2B705" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="200" y="196" width="40" height="8" rx="3" fill="#F4F1E6"/></svg>',
   extra:".panel{border-radius:14px;box-shadow:3px 3px 0 var(--line)}.phero h1{font-weight:800;letter-spacing:-.01em}.btn{border-radius:12px;box-shadow:0 3px 0 #145528}"},
- "fatora-flow":{fonts:"IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600",display:"IBM Plex Sans",body:"IBM Plex Sans",mono:"IBM Plex Mono",
-  c:{bg:"#F3F5F7",surface:"#FFFFFF","surface-2":"#E7ECF0",ink:"#0E1B2A",muted:"#566577",line:"#D3DBE3",accent:"#0F6E9E","accent-ink":"#FFFFFF","accent-soft":"#DCEDF6",p:"#0F6E9E",sun:"#1F9D57"},
-  hero:"background-color:#FFFFFF;background-image:repeating-linear-gradient(#FFFFFF 0 27px,#E3EBF1 27px 28px)",
-  motif:'<svg viewBox="0 0 400 280"><rect x="140" y="20" width="240" height="240" fill="#FFFFFF" stroke="#0E1B2A" stroke-width="2"/><g font-family="IBM Plex Mono,monospace" font-size="12" fill="#0E1B2A"><text x="160" y="52" font-weight="600">INVOICE INV-2026-0418</text><text x="160" y="80" fill="#566577">Vendor   Nile Supplies</text><text x="160" y="100" fill="#566577">Date     2026-11-02</text><text x="160" y="130">Subtotal</text><text x="320" y="130">12,400.00</text><text x="160" y="150">VAT 14%</text><text x="328" y="150">1,736.00</text><line x1="160" y1="164" x2="360" y2="164" stroke="#0E1B2A"/><text x="160" y="186" font-weight="600">TOTAL EGP</text><text x="314" y="186" font-weight="600">14,136.00</text></g><g transform="rotate(-12 300 225)"><rect x="236" y="204" width="128" height="40" rx="6" fill="none" stroke="#1F9D57" stroke-width="3"/><text x="252" y="231" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="16" fill="#1F9D57">APPROVED</text></g></svg>',
-  extra:".panel{border-radius:6px}.btn{border-radius:6px}.phero h1{font-weight:700;letter-spacing:-.03em}.stats b{font-family:'IBM Plex Mono',monospace;font-weight:600}"},
+ "fatora-flow":{fonts:"Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600",display:"Space Grotesk",body:"Inter",mono:"IBM Plex Mono",
+  c:{bg:"#F4F2EC",surface:"#FFFFFF","surface-2":"#ECE9E0",ink:"#111311",muted:"#5F645E",line:"#DAD6CB",accent:"#0E7A4F","accent-ink":"#FFFFFF","accent-soft":"#DDF0E6",p:"#0E7A4F",sun:"#D2362F"},
+  hero:"background:#F4F2EC",
+  motif:'',
+  extra:".omotif{display:none!important}.panel{border-radius:0;border-color:#111311}.btn{border-radius:0}.tab{border-radius:0!important}"},
  "post-pilot":{fonts:"Archivo:wght@400;500;600;700;800;900",display:"Archivo",body:"Archivo",
   c:{bg:"#FFF3F7",surface:"#FFFFFF","surface-2":"#FFE3EC",ink:"#24081A",muted:"#7A5267",line:"#F6D3E0",accent:"#C42D6B","accent-ink":"#FFFFFF","accent-soft":"#FFDCE8",p:"#C42D6B",sun:"#FFC83D"},
   hero:"background:#FFF3F7",
@@ -718,5 +718,147 @@ function mount(){ const hero=document.querySelector(".phero"); if(!hero||documen
 new MutationObserver(mount).observe(document.getElementById("app")||document.body,{childList:true,subtree:true}); mount();
 })();
 </script>
+<!-- omna-layer:start -->
+<script>
+/* Fatora Flow · Invoices — bespoke "scanner + ledger" identity. */
+(function(){
+if(typeof MODE==="undefined"||MODE!=="fatora-flow") return;
+const GN="#0E7A4F", RD="#D2362F";
+const CSS=`
+.phero.ff{background:#F4F2EC;border-bottom:2px solid #111311;isolation:isolate}
+.phero.ff .wrap{display:block;padding-block:0}
+.ff .mast{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:24px;padding-top:40px;padding-bottom:18px;border-bottom:2px solid #111311}
+.ff .mast h1{font:700 clamp(3rem,7vw,5.6rem)/.9 var(--f-display);letter-spacing:-.05em;color:#111311}
+.ff .mast h1 span{color:${GN}}
+.ff .mast .ar{font:600 clamp(1.6rem,3vw,2.4rem)/1 var(--f-body);color:#5F645E;align-self:center}
+.ff .mast .fig{text-align:right;font:500 .72rem/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#5F645E}
+.ff .mast .fig b{display:block;font:600 clamp(1.6rem,3vw,2.4rem)/1 var(--f-mono);letter-spacing:-.02em;color:#111311;font-variant-numeric:tabular-nums}
+.ff .strap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;padding:14px 0;border-bottom:1px solid #DAD6CB;font-size:1rem;color:#5F645E}
+.ff .strap p{max-width:64ch}
+.ff .strap .cta{display:flex;gap:0}
+.ff .strap .cta a{padding:12px 18px;border:2px solid #111311;font:600 .86rem/1 var(--f-display);letter-spacing:.04em;text-decoration:none;color:#111311;transition:background .2s,color .2s}
+.ff .strap .cta a+a{border-left:0}
+.ff .strap .cta .main{background:#111311;color:#F4F2EC}
+.ff .strap .cta a:hover{background:${GN};color:#fff;border-color:${GN}}
+.ff .desk{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:34px;padding:34px 0 20px;align-items:start}
+.ff .scanner{position:relative;padding:22px;background:#2A2D2B;border-radius:14px;box-shadow:0 30px 50px -30px rgba(17,19,17,.7)}
+.ff .scanner .lid{display:flex;justify-content:space-between;margin-bottom:14px;font:500 .68rem/1 var(--f-mono);letter-spacing:.16em;color:#A7ABA5;text-transform:uppercase}
+.ff .scanner .lid i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3BE38A;box-shadow:0 0 8px #3BE38A;margin-right:6px}
+.ff .glass{position:relative;padding:16px;background:#3A3E3B;border-radius:6px;overflow:hidden}
+.ff .inv{position:relative;padding:22px 22px 26px;background:#FFFEFB;font:400 .82rem/1.55 var(--f-mono);color:#111311;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.ff .inv .row{display:flex;justify-content:space-between;gap:10px;position:relative}
+.ff .inv .hdr{display:flex;justify-content:space-between;align-items:start;margin-bottom:14px}
+.ff .inv .hdr b{font:700 1.1rem/1 var(--f-display);letter-spacing:-.01em}
+.ff .inv hr{border:0;border-top:1px dashed #111311;margin:8px 0}
+.ff .inv .tot{font-weight:600;font-size:.95rem}
+.ff .inv [data-f]{outline:2px solid transparent;outline-offset:2px;transition:outline-color .3s,background .3s}
+.ff .inv [data-f].hit{outline-color:${GN};background:rgba(14,122,79,.08)}
+.ff .laser{position:absolute;left:0;right:0;height:3px;top:0;background:#3BE38A;box-shadow:0 0 12px #3BE38A,0 0 30px #3BE38A;opacity:0}
+.ff .laser.go{animation:ffScan 2.6s linear forwards}
+@keyframes ffScan{0%{top:0;opacity:1}96%{opacity:1}100%{top:100%;opacity:0}}
+.ff .stamp{position:absolute;left:36%;top:22px;padding:6px 12px;border:4px double currentColor;font:700 1.1rem/1 var(--f-display);letter-spacing:.08em;transform:rotate(-14deg) scale(1.8);opacity:0;transition:transform .35s cubic-bezier(.2,1.7,.4,1),opacity .15s}
+.ff .stamp.on{opacity:.88;transform:rotate(-14deg) scale(1)}
+.ff .ledger h3{display:flex;justify-content:space-between;align-items:baseline;font:700 1.3rem/1 var(--f-display);letter-spacing:-.02em;padding-bottom:10px;border-bottom:2px solid #111311}
+.ff .ledger h3 small{font:500 .7rem/1 var(--f-mono);letter-spacing:.14em;color:#5F645E}
+.ff table.lg{width:100%;border-collapse:collapse;font-size:.9rem}
+.ff table.lg td{padding:9px 6px;border-bottom:1px solid #DAD6CB;vertical-align:top}
+.ff table.lg td:first-child{width:38%;font:500 .72rem/1.6 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#5F645E}
+.ff table.lg td:nth-child(2){font:500 .92rem/1.4 var(--f-mono);font-variant-numeric:tabular-nums}
+.ff table.lg td:last-child{width:70px;text-align:right;font:600 .78rem/1.4 var(--f-mono)}
+.ff table.lg tr{opacity:.18;transition:opacity .35s}
+.ff table.lg tr.on{opacity:1}
+.ff .ok{color:${GN}}.ff .bad{color:${RD}}
+.ff .tg{margin-top:16px;padding:14px;border-radius:12px;background:#17212B;color:#E6EEF5;font-size:.86rem;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.ff .tg.on{opacity:1;transform:none}
+.ff .tg small{display:block;font-weight:600;color:#6AB2F2;margin-bottom:4px}
+.ff .tg .kb{display:flex;gap:8px;margin-top:10px}
+.ff .tg .kb span{flex:1;padding:8px;border-radius:8px;background:#22374A;color:#8CC8FF;text-align:center;font-weight:600;transition:background .25s,color .25s,transform .2s}
+.ff .tg .kb span.tap{background:#8CC8FF;color:#17212B;transform:scale(.96)}
+.ff .books{padding:40px 0 64px}
+.ff .books h2{font:700 clamp(1.8rem,3.6vw,2.6rem)/1 var(--f-display);letter-spacing:-.04em}
+.ff table.jr{width:100%;margin-top:20px;border-collapse:collapse;border-top:2px solid #111311;border-bottom:2px solid #111311}
+.ff table.jr th{padding:10px 8px;text-align:left;font:500 .7rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#5F645E;border-bottom:1px solid #111311}
+.ff table.jr td{padding:14px 8px;border-bottom:1px solid #DAD6CB;vertical-align:top}
+.ff table.jr td.n{font:600 1rem/1 var(--f-mono);color:${GN};width:60px}
+.ff table.jr td b{display:block;font:600 1.02rem/1.2 var(--f-display)}
+.ff table.jr td.d{color:#5F645E;font-size:.92rem}
+.ff table.jr td.s{text-align:right;font:600 .74rem/1 var(--f-mono);color:${GN};white-space:nowrap}
+.ff table.jr tfoot td{font:600 .9rem/1 var(--f-mono);border-bottom:0;border-top:2px solid #111311}
+.t-fatora-flow .brand{font-family:var(--f-body)}
+.t-fatora-flow .sechead h2{letter-spacing:-.04em}
+.t-fatora-flow .eyebrow{color:${GN}}
+.t-fatora-flow .tab[aria-selected=true]{background:#111311;color:#F4F2EC}
+.t-fatora-flow section.band{border-top:2px solid #111311!important}
+@media (max-width:980px){.ff .desk{grid-template-columns:1fr}.ff .mast{grid-template-columns:1fr}.ff .mast .fig{text-align:left}}
+@media (max-width:560px){.ff table.jr td.d{display:block;padding-top:0}.ff table.jr th:nth-child(3){display:none}}
+`;
+const st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);
+const fmt=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const INV=[
+ {vendor:"Nile Supplies",number:"INV-0418",date:"2026-11-02",sub:12400,vat:1736,limit:50000,dup:false,ok:true},
+ {vendor:"Delta Print",number:"INV-2210",date:"2026-11-04",sub:55000,vat:7700,limit:40000,dup:false,ok:false}];
+let timers=[]; const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function invHtml(v){ const t=v.sub+v.vat; return `<div class="hdr"><div><b data-f="vendor">${v.vendor}</b><div>Cairo · sample invoice</div></div><div style="text-align:right"><div data-f="number">${v.number}</div><div data-f="date">${v.date}</div></div></div>
+  <div class="row"><span>Office supplies, assorted</span><span>${fmt(v.sub)}</span></div><hr>
+  <div class="row" data-f="sub"><span>Subtotal</span><span>${fmt(v.sub)}</span></div>
+  <div class="row" data-f="vat"><span>VAT 14%</span><span>${fmt(v.vat)}</span></div><hr>
+  <div class="row tot" data-f="total"><span>TOTAL EGP</span><span>${fmt(t)}</span></div>
+  <span class="stamp" style="color:${v.ok?GN:RD}">${v.ok?"APPROVED":"REVIEW"}</span>`; }
+function run(h){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; let i=0;
+  const big=h.querySelector(".mast .fig b");
+  const cycle=()=>{ if(!document.body.contains(h)) return; const v=INV[i++%INV.length], t=v.sub+v.vat;
+    const inv=h.querySelector(".inv"), laser=h.querySelector(".laser"), rows=[...h.querySelectorAll("table.lg tr")], tg=h.querySelector(".tg");
+    inv.innerHTML=invHtml(v);
+    const vals={vendor:v.vendor,number:v.number,date:v.date,sub:fmt(v.sub),vat:fmt(v.vat),total:fmt(t)+" EGP"};
+    rows.forEach(r=>{ r.classList.remove("on"); const k=r.dataset.k; if(vals[k]) r.children[1].textContent=vals[k]; r.children[2].textContent=vals[k]?"read":""; r.children[2].className=""; });
+    const dupRow=rows.find(r=>r.dataset.k==="dup"), limRow=rows.find(r=>r.dataset.k==="lim");
+    dupRow.children[1].textContent=v.dup?"already in the books":"no earlier "+v.number; limRow.children[1].textContent=`${fmt(t)} vs limit ${fmt(v.limit)}`;
+    tg.classList.remove("on"); tg.querySelectorAll(".kb span").forEach(s=>s.classList.remove("tap"));
+    tg.querySelector(".msg").textContent=v.ok?`🧾 ${v.vendor} · ${v.number} · ${fmt(t)} EGP · checks passed. Approve?`:`⚠️ ${v.vendor} · ${v.number} · ${fmt(t)} EGP is over the vendor limit (${fmt(v.limit)}). Sent to the review queue.`;
+    tg.querySelector(".kb").style.display=v.ok?"flex":"none";
+    const pass=(r,ok,txt)=>{ r.classList.add("on"); r.children[2].textContent=txt; r.children[2].className=ok?"ok":"bad"; };
+    if(reduce){ rows.forEach(r=>r.classList.add("on")); pass(dupRow,true,"✓ new"); pass(limRow,v.ok,v.ok?"✓ ok":"✗ over"); tg.classList.add("on"); inv.querySelector(".stamp").classList.add("on"); big.textContent=fmt(t); return; }
+    laser.classList.remove("go"); void laser.offsetWidth; laser.classList.add("go");
+    const fields=["vendor","number","date","sub","vat","total"];
+    fields.forEach((f,k)=>later(()=>{ inv.querySelector(`[data-f="${f}"]`)?.classList.add("hit"); rows.find(r=>r.dataset.k===f)?.classList.add("on"); },300+k*360));
+    later(()=>{ const t0=performance.now(); const fn=x=>{const q=Math.min(1,(x-t0)/900); big.textContent=fmt(t*q); if(q<1) requestAnimationFrame(fn)}; requestAnimationFrame(fn); },2400);
+    later(()=>pass(dupRow,true,"✓ new"),2900); later(()=>pass(limRow,v.ok,v.ok?"✓ ok":"✗ over"),3400);
+    later(()=>tg.classList.add("on"),3900);
+    if(v.ok) later(()=>tg.querySelector(".kb span").classList.add("tap"),5000);
+    later(()=>inv.querySelector(".stamp").classList.add("on"),v.ok?5400:4600);
+    later(cycle,9200); };
+  cycle();
+}
+function build(){
+  const h=document.querySelector(".phero"); if(!h||h.dataset.ff) return;
+  const p=P.find(x=>x.slug===MODE); const wfs=(typeof DATA!=="undefined"&&DATA?.projects?.[p.folder])||[];
+  const nodes=wfs.flatMap(w=>w.nodes.filter(n=>n.t!=="stickyNote"));
+  const trig=nodes.filter(n=>CAT(n.t)==="trigger"&&n.t!=="respondToWebhook").length;
+  h.dataset.ff="1"; h.classList.add("ff"); timers.forEach(clearTimeout); timers=[];
+  const LG=[["vendor","Vendor"],["number","Invoice no."],["date","Date"],["sub","Subtotal"],["vat","VAT"],["total","Total"],["dup","Duplicate check"],["lim","Vendor limit"]];
+  h.innerHTML=`<div class="omotif" hidden></div>
+  <div class="wrap"><div class="mast"><h1>Fatora <span>Flow</span></h1><span class="ar" lang="ar">فاتورة</span><div class="fig">Last invoice read<b>0.00</b></div></div>
+  <div class="strap"><p>Invoices arrive by email or Telegram. AI reads them, rules check them, and finance approves with one tap. Every workday at 09:00, a digest of what's pending, approved and rejected.</p>
+    <div class="cta"><a class="main" href="#demo">Send an invoice</a><a href="#workflows">Workflows</a></div></div>
+  <div class="desk">
+    <div class="scanner" aria-label="Sample invoice being scanned"><div class="lid"><span><i></i>Scanning · AI extract</span><span>Gmail · Telegram</span></div><div class="glass"><div class="inv"></div><div class="laser"></div></div></div>
+    <div class="ledger"><h3>Extracted to the ledger<small>SAMPLE</small></h3>
+      <table class="lg"><tbody>${LG.map(([k,l])=>`<tr data-k="${k}"><td>${l}</td><td></td><td></td></tr>`).join("")}</tbody></table>
+      <div class="tg" aria-live="off"><small>Fatora Finance · Telegram</small><span class="msg"></span><div class="kb"><span>✅ Approve</span><span>❌ Reject</span></div></div></div>
+  </div>
+  <div class="books"><h2>The books, step by step</h2>
+    <table class="jr"><thead><tr><th>No.</th><th>Entry</th><th>Detail</th><th style="text-align:right">Status</th></tr></thead>
+    <tbody>${p.steps.map((s,i)=>`<tr><td class="n">${String(i+1).padStart(2,"0")}</td><td><b>${esc(s[0])}</b></td><td class="d">${esc(s[1])}</td><td class="s">✓ posted</td></tr>`).join("")}</tbody>
+    <tfoot><tr><td></td><td>TOTAL</td><td>${wfs.length||"—"} workflows · ${nodes.length||"—"} nodes · ${trig||"—"} triggers</td><td class="s">BALANCED</td></tr></tfoot></table></div>
+  </div>`;
+  run(h);
+  const ws=document.getElementById("wfTabs"); if(ws) ws.closest("section").id="workflows";
+}
+new MutationObserver(build).observe(document.getElementById("app")||document.body,{childList:true,subtree:true}); build();
+})();
+</script>
+
+<!-- omna-layer:end -->
 </body>
 </html>
